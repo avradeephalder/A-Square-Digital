@@ -6,7 +6,7 @@ export default {
 
   // Optional. Paste just the content value
   // from Search Console's HTML tag.
-  googleSiteVerification: '',
+  googleSiteVerification: 'Ap6OZIkwk72DT4WOz8hqtXqF5Oj3gq616baVKH3eXgg',
 
   // Only include official public A² Digital profile URLs.
   sameAs: [],
