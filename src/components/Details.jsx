@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Icon, Label } from './Graphics'
 import { questions, services } from '../content.js'
+import { servicePath } from '../pages.js'
 import computer from '../assets/computer.webp'
 
 function Disclosure({ type, id, title, open, onToggle, children }) {
@@ -27,6 +28,29 @@ function Disclosure({ type, id, title, open, onToggle, children }) {
   )
 }
 
+export function Computer({ selected, eager = false }) {
+  return (
+    <div className="computer-art" aria-hidden="true">
+      <div className="pc-dots" />
+      <Icon className="splat" name="burst" />
+      <div className="mac">
+        <img
+          src={computer}
+          width="1254"
+          height="1254"
+          alt=""
+          loading={eager ? 'eager' : 'lazy'}
+          draggable={false}
+        />
+        <div className="screen" key={selected}>
+          <Icon id="screen-content" viewBox="0 0 110 96" name={selected} />
+        </div>
+      </div>
+      <Icon className="tiny" name="four" />
+    </div>
+  )
+}
+
 export function Services({ onEnquire }) {
   const [selected, setSelected] = useState(services[0].id)
   const [expanded, setExpanded] = useState(true)
@@ -41,24 +65,7 @@ export function Services({ onEnquire }) {
         <h2 id="what">
           What we <em>do.</em>
         </h2>
-        <div className="computer-art" aria-hidden="true">
-          <div className="pc-dots" />
-          <Icon className="splat" name="burst" />
-          <div className="mac">
-            <img
-              src={computer}
-              width="1254"
-              height="1254"
-              alt=""
-              loading="lazy"
-              draggable={false}
-            />
-            <div className="screen" key={selected}>
-              <Icon id="screen-content" viewBox="0 0 110 96" name={selected} />
-            </div>
-          </div>
-          <Icon className="tiny" name="four" />
-        </div>
+        <Computer selected={selected} />
       </div>
       <div className="service-list rise">
         {services.map(({ id, name, desc, example }) => (
@@ -72,14 +79,19 @@ export function Services({ onEnquire }) {
           >
             <p>{desc}</p>
             <p className="example">{example}</p>
-            <a
-              href="#contact"
-              className="spec"
-              aria-label={'Enquire about ' + name}
-              onClick={() => onEnquire(id, true)}
-            >
-              Enquire about this service
-            </a>
+            <div className="service-actions">
+              <a href={servicePath(id)} className="spec" aria-label={name + ' details'}>
+                View service <span aria-hidden="true">↗</span>
+              </a>
+              <a
+                href="#contact"
+                className="spec"
+                aria-label={'Enquire about ' + name}
+                onClick={() => onEnquire(id, true)}
+              >
+                Enquire about this service
+              </a>
+            </div>
           </Disclosure>
         ))}
       </div>

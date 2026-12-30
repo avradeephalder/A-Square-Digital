@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
+import { services } from '../content.js'
+import { servicePath, briefPath } from '../pages.js'
 import { Icon, Wordmark } from './Graphics'
 
 const links = [
@@ -8,7 +10,7 @@ const links = [
   ['faq', 'FAQs'],
 ]
 
-export function Header() {
+export function Header({ home }) {
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState('')
   const [small, setSmall] = useState(false)
@@ -17,7 +19,7 @@ export function Header() {
   const menu = useRef(null)
 
   useEffect(() => {
-    const sections = links.map(([id]) => document.getElementById(id))
+    const sections = links.map(([id]) => document.getElementById(id)).filter(Boolean)
     let frame
     const update = () => {
       const y = Math.max(window.scrollY, 0)
@@ -90,10 +92,14 @@ export function Header() {
       }}
     >
       <div className="wrap nav-wrap">
-        <Wordmark />
+        <Wordmark home={home} />
         <nav aria-label="Main" id="nav" ref={menu}>
           {links.map(([id, title]) => (
-            <a key={id} href={'#' + id} aria-current={id === active ? 'location' : undefined}>
+            <a
+              key={id}
+              href={(home ? '#' : '/#') + id}
+              aria-current={id === active ? 'location' : undefined}
+            >
               {title}
             </a>
           ))}
@@ -121,12 +127,22 @@ export function Header() {
   )
 }
 
-export function Footer({ still, onToggle }) {
+export function Footer({ home, still, onToggle }) {
   return (
     <footer>
+      <div className="site-index" role="navigation" aria-label="Services and tools">
+        {services.map((service) => (
+          <a key={service.id} href={servicePath(service.id)}>
+            {service.name}
+          </a>
+        ))}
+        <a href={briefPath}>
+          Free website brief builder <span aria-hidden="true">↗</span>
+        </a>
+      </div>
       <div className="wrap">
-        <Wordmark full />
-        <span>© {new Date().getFullYear()} A² Digital</span>
+        <Wordmark full home={home} />
+        <span suppressHydrationWarning>© {new Date().getFullYear()} A² Digital</span>
         <div className="foot-links">
           <button type="button" id="motion" onClick={onToggle} aria-pressed={still}>
             {still ? 'Resume motion' : 'Pause motion'}

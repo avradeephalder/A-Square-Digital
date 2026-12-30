@@ -8,9 +8,13 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "node scripts/generate.mjs && node scripts/check-build.mjs",
     "preview": "vite preview",
-    "test": "node --test"
+    "test": "node --test",
+    "check:build": "node scripts/check-build.mjs",
+    "check:live": "node scripts/check-live.mjs",
+    "build:preview": "node scripts/generate.mjs --preview && node scripts/check-build.mjs --preview",
+    "preview:local": "vite preview --outDir dist-preview"
   },
   "dependencies": {
     "react": "^19.2.0",

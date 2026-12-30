@@ -36,9 +36,20 @@ function CopyMessage({ message }) {
   )
 }
 
-export default function Contact({ serviceIds, onServiceChange, questions, onRemoveQuestion }) {
+export default function Contact({
+  serviceIds,
+  onServiceChange,
+  questions,
+  onRemoveQuestion,
+  brief,
+  onRemoveBrief,
+}) {
   const [details, setDetails] = useState('')
-  const { message, whatsapp, email } = makeEnquiry({ serviceIds, questions, details })
+  const { message, whatsapp, email } = makeEnquiry({
+    serviceIds,
+    questions,
+    details: [brief, details].filter(Boolean).join('\n\n'),
+  })
 
   return (
     <section id="contact" aria-labelledby="contact-title">
@@ -75,6 +86,16 @@ export default function Contact({ serviceIds, onServiceChange, questions, onRemo
             </div>
           </fieldset>
 
+          {brief && (
+            <div className="included-questions">
+              <div className="attached-brief">
+                <span>{brief}</span>
+                <button type="button" aria-label="Remove website brief" onClick={onRemoveBrief}>
+                  ×
+                </button>
+              </div>
+            </div>
+          )}
           {questions.length > 0 && (
             <ul className="included-questions" aria-label="Questions in this enquiry">
               {questions.map((question) => (

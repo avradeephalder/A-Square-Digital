@@ -32,8 +32,9 @@ export default function About() {
             through its website. The salon team needs to know who’s coming in and when.
           </p>
           <p>
-            At A² Digital, we design both sides of that experience. We help salons, fitness studios
-            and interior designers attract customers and build the tools their teams use every day.
+            We visit clients around Kolkata and work remotely with businesses across India. We help
+            salons, fitness studios and interior designers reach customers and build tools their
+            teams use every day.
           </p>
           <a className="ink-link" href="#contact">
             Tell us about your business

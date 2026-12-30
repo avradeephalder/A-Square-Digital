@@ -7,9 +7,13 @@ export function Icon({ name, className, ...props }) {
   )
 }
 
-export function Wordmark({ full = false }) {
+export function Wordmark({ full = false, home = true }) {
   return (
-    <a className={full ? 'wordmark full' : 'wordmark'} href="#home" aria-label="A² Digital home">
+    <a
+      className={full ? 'wordmark full' : 'wordmark'}
+      href={home ? '#home' : '/'}
+      aria-label="A² Digital home"
+    >
       <img
         src={logo}
         width="1254"

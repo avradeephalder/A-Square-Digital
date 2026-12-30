@@ -1,0 +1,304 @@
+.service-actions,
+.more-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 1.65rem;
+}
+.service-actions .spec:first-child {
+  color: var(--paper);
+}
+.site-index {
+  margin: auto;
+  width: min(88%, 89.5rem);
+  padding: 2.5rem 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.35rem 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+.site-index a {
+  font-size: 1rem;
+  letter-spacing: -0.02em;
+  max-width: fit-content;
+  padding: 0.52rem 0;
+  color: #d6d4df;
+}
+.site-index a:last-child,
+.breadcrumbs a,
+.site-index a:hover {
+  color: var(--violet);
+}
+.breadcrumbs a:hover,
+.site-index a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
+}
+.included-questions span {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.inner-page {
+  padding-top: calc(var(--nav-h) + 2.3rem);
+  padding-bottom: clamp(3.5rem, 7vw, 8rem);
+}
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: baseline;
+  color: var(--sub);
+  font-size: 0.93rem;
+}
+.service-cover,
+.brief-intro {
+  padding: clamp(3rem, 5vw, 6rem) 0 clamp(4rem, 7vw, 8rem);
+}
+.service-cover {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) 34%;
+  gap: 4%;
+}
+.service-cover .computer-art {
+  width: 100%;
+  margin: 0;
+}
+.inner-page h1 {
+  font-size: clamp(3.7rem, 6.9vw, 7.1rem);
+  margin: 0.27em 0 0.34em -0.035em;
+  line-height: 1.035;
+  letter-spacing: -0.061em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.inner-page h1 em {
+  display: inline;
+  line-height: 1.04;
+}
+.inner-page p:not(.eyebrow) {
+  font-size: clamp(1.04rem, 1.25vw, 1.235rem);
+  letter-spacing: -0.014em;
+  line-height: 1.6;
+  color: var(--sub);
+  max-width: 61ch;
+}
+.inner-page p.summary {
+  font-size: clamp(1.12rem, 1.45vw, 1.45rem);
+  max-width: 55ch;
+  margin: 0 0 1.7rem;
+  color: #dedce6;
+}
+.inner-section {
+  border-top: 1px solid var(--line);
+  padding: clamp(3.2rem, 5.5vw, 6rem) 0;
+}
+.inner-page h2 {
+  font-size: clamp(2.5rem, 4.2vw, 4.5rem);
+  letter-spacing: -0.055em;
+}
+.scope-steps,
+.answers,
+.brief-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.75rem, 4vw, 5rem);
+}
+.scope-steps {
+  padding: 0;
+  list-style: none;
+  margin: clamp(2.5rem, 4vw, 4.6rem) 0 0;
+  counter-reset: step;
+}
+.scope-steps li {
+  counter-increment: step;
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+}
+.scope-steps li:before {
+  content: counter(step, decimal-leading-zero) '  /  03';
+  color: var(--violet);
+  font: 0.875rem var(--mono);
+}
+.scope-steps h3,
+.answers h2 {
+  font-size: clamp(1.5rem, 2.05vw, 2.26rem);
+  line-height: 1.12;
+  letter-spacing: -0.044em;
+  margin: 1.2rem 0 0.85rem;
+  text-wrap: pretty;
+}
+.sample {
+  background: var(--lilac);
+  padding: clamp(2rem, 5vw, 5rem);
+  border-radius: 1.3rem;
+  color: var(--ink);
+}
+.sample .eyebrow,
+.sample .eyebrow svg,
+.sample h2,
+.sample p:not(.eyebrow) {
+  color: var(--ink);
+}
+.sample p:not(.eyebrow) {
+  font-size: clamp(1.125rem, 1.65vw, 1.6rem);
+  margin-top: 1.35rem;
+  max-width: 68ch;
+}
+.answers {
+  padding: clamp(2rem, 4.7vw, 5rem) 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.more-links {
+  border-top: 1px solid var(--line);
+  justify-content: space-between;
+}
+.brief-grid {
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  align-items: start;
+  margin-bottom: 3.8rem;
+}
+.brief-intro {
+  padding-bottom: 3rem;
+}
+.brief-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.4rem 1rem;
+}
+.brief-fields fieldset,
+.brief-tip,
+.brief-fields .notes {
+  grid-column: 1/-1;
+  min-width: 0;
+}
+.brief-fields label:not(.chip) {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.brief-fields select,
+.brief-fields input[type='text'],
+.brief-fields textarea {
+  font: inherit;
+  font-size: 1rem;
+  background: #18171f;
+  color: var(--paper);
+  width: 100%;
+  padding: 0.85rem 0.8rem;
+  border-radius: 0.55rem;
+  border: 1px solid #ffffff38;
+  min-width: 0;
+}
+.brief-fields textarea {
+  resize: vertical;
+}
+.brief-fields ::placeholder {
+  color: #aaa6b8;
+}
+.brief-fields .choices {
+  margin: 0.75rem 0 0;
+}
+.inner-page p.brief-tip {
+  color: #d6c9ff;
+  font-size: 1rem;
+  border-left: 2px solid var(--violet);
+  padding-left: 1rem;
+}
+.brief-output {
+  border: 1px solid var(--line);
+  border-radius: 1.4rem;
+  padding: clamp(1.4rem, 3.1vw, 3.5rem);
+  background: #1b1825;
+}
+.brief-output h2 {
+  font-size: clamp(2.55rem, 3.7vw, 3.5rem);
+}
+.brief-output pre {
+  font: 0.94rem/1.72 var(--mono);
+  color: #d9d6e5;
+  margin: 1.5rem 0 2rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.brief-output .spec {
+  display: block;
+  max-width: fit-content;
+}
+@media (max-width: 1000px) {
+  .site-index {
+    grid-template-columns: 1fr 1fr;
+  }
+  .brief-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .brief-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .inner-page {
+    padding-top: calc(var(--nav-h) + 1.15rem);
+  }
+  .breadcrumbs {
+    font-size: 0.84rem;
+    gap: 0.42rem;
+  }
+  .service-cover,
+  .scope-steps,
+  .answers,
+  .brief-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.8rem;
+  }
+  .inner-page h1 {
+    font-size: clamp(2.45rem, 11.6vw, 4.8rem);
+    margin: 0.4em 0 0.56em;
+  }
+  .inner-page .eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.075em;
+    gap: 0.48rem;
+  }
+  .inner-page .eyebrow svg {
+    width: 1.28rem;
+    height: 1.28rem;
+  }
+  .inner-page p.summary {
+    font-size: 1.08rem;
+    line-height: 1.55;
+  }
+  .inner-page h2 {
+    font-size: clamp(2.15rem, 9.2vw, 3.3rem);
+  }
+  .answers h2 {
+    font-size: 1.6rem;
+    margin-top: 0.3rem;
+  }
+  .service-cover .computer-art {
+    grid-area: auto;
+    justify-self: center;
+    width: min(72%, 17rem);
+  }
+  .service-cover {
+    padding-bottom: 2.4rem;
+  }
+  .scope-steps h3 {
+    margin: 0.8rem 0;
+  }
+  .sample {
+    padding: 1.75rem 1.35rem;
+  }
+  .sample p:not(.eyebrow) {
+    font-size: 1.05rem;
+  }
+  .site-index {
+    grid-template-columns: 1fr;
+    gap: 0.08rem;
+    padding-block: 1.5rem;
+  }
+  .site-index a {
+    font-size: 0.97rem;
+    padding: 0.58rem 0;
+  }
+}

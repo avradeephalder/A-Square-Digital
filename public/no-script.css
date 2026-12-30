@@ -1,0 +1,22 @@
+.item .drawer {
+  visibility: visible;
+  opacity: 1;
+  grid-template-rows: 1fr;
+}
+.item .toggle-sign,
+.item .spec[href='#contact'],
+.controls,
+#project,
+#motion,
+#burger,
+.brief-output a,
+.brief-fields {
+  display: none;
+}
+.item-head {
+  cursor: default;
+}
+.contact-main,
+.brief-grid {
+  display: block;
+}

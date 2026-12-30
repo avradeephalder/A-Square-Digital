@@ -56,7 +56,7 @@ function Slide({ index, position, onPick }) {
 export default function Clients({ still }) {
   const [current, setCurrent] = useState(Math.floor(count / 2))
   const [visible, setVisible] = useState(false)
-  const [inBackground, setInBackground] = useState(() => document.hidden)
+  const [inBackground, setInBackground] = useState(false)
   const [hover, setHover] = useState(false)
   const [focused, setFocused] = useState(false)
   const [dragging, setDragging] = useState(false)
@@ -68,6 +68,7 @@ export default function Clients({ still }) {
 
   useEffect(() => {
     const onVisibility = () => setInBackground(document.hidden)
+    onVisibility()
     document.addEventListener('visibilitychange', onVisibility)
     const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), {
       threshold: 0.15,

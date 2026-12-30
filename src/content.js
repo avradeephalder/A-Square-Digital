@@ -39,6 +39,10 @@ export const services = [
 
 export const questions = [
   [
+    'Do you work with businesses outside Kolkata?',
+    'Yes. A² Digital is based in Kolkata, West Bengal, and serves businesses across India. We can plan your project, review designs and share updates online. If you need an on-site shoot, tell us your city so we can check availability.',
+  ],
+  [
     'Can I start with just one service?',
     'Yes. You can start with one service, such as managing your Google Business Profile, and add others when you need them. We can also put together a plan for several services.',
   ],

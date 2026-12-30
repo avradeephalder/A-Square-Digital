@@ -52,8 +52,8 @@ export default function Hero() {
             </span>
           </h1>
           <p className="lead entrance">
-            We build websites, apps and custom software, and manage your social media and Google
-            Business Profile.
+            Based in Kolkata, serving businesses across India. We build websites, apps and custom
+            software, and manage social media and Google Business Profiles.
           </p>
           <div className="actions entrance">
             <a className="btn" href="#contact">

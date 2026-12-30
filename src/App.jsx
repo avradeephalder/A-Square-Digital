@@ -6,17 +6,21 @@ import { Services, Faq } from './components/Details'
 import Clients from './components/Clients'
 import About from './components/About'
 import Contact from './components/Contact'
+import { ServicePage, BriefPage, MissingPage } from './components/InnerPages'
 import { setIncluded } from './enquiry'
 import { useMotion, useIllustrations } from './hooks/useMotion'
 
-export default function App() {
+export default function App({ page }) {
+  const home = page.kind === 'home'
   const main = useRef(null)
   const { still, toggle } = useMotion()
-  const [serviceIds, setServiceIds] = useState([])
+  const [serviceIds, setServiceIds] = useState(
+    page.id ? [page.id] : page.kind === 'tool' ? ['web'] : [],
+  )
   const [questions, setQuestions] = useState([])
+  const [brief, setBrief] = useState('')
   useIllustrations(main, still)
 
-  // Support links opened directly at a section, including after a refresh.
   useEffect(() => {
     const target = document.getElementById(window.location.hash.slice(1))
     if (target && target.closest('main')) target.scrollIntoView({ behavior: 'instant' })
@@ -34,21 +38,40 @@ export default function App() {
       <a className="skip" href="#main">
         Skip to content
       </a>
-      <Header />
+      <Header home={home} />
       <main id="main" ref={main}>
-        <Hero />
-        <Services onEnquire={selectService} />
-        <Clients still={still} />
-        <About />
-        <Faq onAsk={(q) => updateQuestion(q, true)} />
+        {home && (
+          <>
+            <Hero />
+            <Services onEnquire={selectService} />
+            <Clients still={still} />
+            <About />
+            <Faq onAsk={(q) => updateQuestion(q, true)} />
+          </>
+        )}
+        {page.kind === 'service' && <ServicePage page={page} onEnquire={selectService} />}
+        {page.kind === 'tool' && (
+          <BriefPage
+            page={page}
+            attached={!!brief}
+            onEdit={setBrief}
+            onAttach={(draft) => {
+              selectService('web', true)
+              setBrief(draft)
+            }}
+          />
+        )}
+        {page.kind === 'missing' && <MissingPage />}
         <Contact
           serviceIds={serviceIds}
           onServiceChange={selectService}
           questions={questions}
+          brief={brief}
+          onRemoveBrief={() => setBrief('')}
           onRemoveQuestion={(q) => updateQuestion(q, false)}
         />
       </main>
-      <Footer still={still} onToggle={toggle} />
+      <Footer home={home} still={still} onToggle={toggle} />
     </>
   )
 }

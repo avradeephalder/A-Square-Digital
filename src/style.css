@@ -2032,7 +2032,8 @@ html.still {
   margin: 0 0 1.7rem;
   padding: 0;
 }
-.included-questions li {
+.included-questions li,
+.included-questions .attached-brief {
   display: flex;
   align-items: center;
   gap: 0.75rem;
